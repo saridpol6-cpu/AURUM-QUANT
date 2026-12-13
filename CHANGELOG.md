@@ -2,6 +2,13 @@
 
 All timestamps use `Asia/Bangkok (UTC+07:00)`.
 
+## 2026-12-13 14:19:49 +07:00 — [docs] Sync bilingual README, CHANGELOG, and DEVELOPMENT_STATE for multi-PC handoff
+- Files: `README.md`, `CHANGELOG.md`, `DEVELOPMENT_STATE.md`
+- Changed: Updated bilingual (EN/TH) `README.md` with latest hardening features, Strategy Tester fresh-state isolation, regime/pullback filters, preset table (including `AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set`), MetaEditor64 `5.0.0.6410` SHA256 hashes, Demo/Real/reset safeguards, and exact clone/checkout/build/test/install steps for another Windows PC. Updated `DEVELOPMENT_STATE.md` and recorded exact commit hashes (`9091561`, `288a101`, `eeca138`) in `CHANGELOG.md`.
+- Reason: Ensure complete, accurate documentation on GitHub for continuing development on another computer.
+- Validation: Documentation-only update; source/binaries unchanged since verified build `eeca138` (`0 errors, 0 warnings`).
+- Commit: pushed to `origin/hardening/v1.0.0-audit`.
+
 ## 2026-12-13 14:16:01 +07:00 — [fix] Start Strategy Tester with fresh state and fix dashboard sticky-note clipping
 - Files: `mql5/Include/AurumQuant/AQ_StateStore.mqh`, `mql5/Include/AurumQuant/AQ_PositionManager.mqh`, `mql5/Include/AurumQuant/AQ_Telemetry.mqh`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
 - Changed:
@@ -10,7 +17,7 @@ All timestamps use `Asia/Bangkok (UTC+07:00)`.
   - Removed stale `aq_tester_*` files from local MT5 `Common\Files\AURUM_QUANT` and deployed fresh compiled `.ex5` to local MT5 Data Folder.
 - Reason: User screenshot showed Strategy Tester locked at `Server Time: 2026.09.11 01:11` due to persisted `Next Reset: 2026.12.12 00:00` (`Lock Time: 2026.11.11 20:25`).
 - Validation: MetaEditor64 `5.0.0.6410` compiled `AURUM_QUANT_AI.mq5` (`0 errors, 0 warnings`, SHA256 `720F73C8671D84A81EB4476273F1C19D8951A5E668D5ED889D92791746A26DFF`) and `AURUM_QUANT_UnitTest.mq5` (`0 errors, 0 warnings`, SHA256 `B6861A77C610C400A17EE1A10B37BDB9B8905E894C1558ED56DFF304C77698E0`). `static_checks.ps1`: PASS=12/12. `test_risk_math.ps1`: PASS=9/9. `test_hardening_regression.ps1`: PASS=19/19. `test_dd_lock_regression.ps1`: PASS=18/18.
-- Commit: pushed to `origin/hardening/v1.0.0-audit`.
+- Commit: `eeca138` (pushed to `origin/hardening/v1.0.0-audit`).
 
 ## 2026-12-13 13:27:11 +07:00 — [feat] Optimize XAUUSDm logic & $2,000 preset, isolate tester state, and record 3-month backtest
 - Files: `mql5/Include/AurumQuant/AQ_Types.mqh`, `mql5/Include/AurumQuant/AQ_StateStore.mqh`, `mql5/Include/AurumQuant/AQ_PositionManager.mqh`, `mql5/Include/AurumQuant/AQ_NexusEngine.mqh`, `mql5/Experts/AURUM_QUANT_AI.mq5`, `presets/AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set`, `presets/AURUM_QUANT_AI_Demo_Default.set`, `presets/AURUM_QUANT_AI_Demo_Conservative.set`, `tests/test_hardening_regression.ps1`, `tests/TEST_REPORT.md`, `docs/BACKTEST_REPORT_2000_3M.md`, `DEVELOPMENT_STATE.md`, `README.md`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
@@ -21,7 +28,7 @@ All timestamps use `Asia/Bangkok (UTC+07:00)`.
   - Recorded 3-month (`2026-09-11`..`2026-12-11`) and 5-month holdout Python closed-bar backtest results (`docs/BACKTEST_REPORT_2000_3M.md`): 3M Net `+$122.02` (`+6.10%`), `PF=1.683`, Max DD `$48.68 (2.27%)`; 5M Holdout Net `+$120.02`, `PF=1.799`.
 - Reason: Improve XAUUSDm trading expectancy (`PF >= 1.50` gate on 3M `$2,000` test) and prevent Strategy Tester runs from locking live/Demo state files.
 - Validation: MetaEditor64 `5.0.0.6410` compiled `AURUM_QUANT_AI.mq5` (`0 errors, 0 warnings`, SHA256 `1D36DC744F8478AAC1810EDF5CC6AB47142B2FC40783490DC7226F3B8A93978A`) and `AURUM_QUANT_UnitTest.mq5` (`0 errors, 0 warnings`, SHA256 `3146463DF18F961BF7CE7E0DD571A350E1784CD31957D88C577AF47F9C4D1BC0`). PowerShell suites (`static_checks.ps1`, `test_risk_math.ps1`, `test_hardening_regression.ps1`, `test_dd_lock_regression.ps1`) verified after edits. MT5 Strategy Tester native tick execution: NOT RUN (deployed `.ex5` and `.set` to user MT5 terminal for visual/tick verification).
-- Commit: pushed to `origin/hardening/v1.0.0-audit`.
+- Commit: `288a101` (pushed to `origin/hardening/v1.0.0-audit`).
 
 ## 2026-12-13 12:45:16 +07:00 — [fix] Daily DD Lock validation, sticky-lock transparency, and release readiness audit
 - Files: `mql5/Include/AurumQuant/AQ_Types.mqh`, `mql5/Include/AurumQuant/AQ_StateStore.mqh`, `mql5/Include/AurumQuant/AQ_RiskGuardian.mqh`, `mql5/Include/AurumQuant/AQ_Telemetry.mqh`, `mql5/Experts/AURUM_QUANT_AI.mq5`, `tests/AURUM_QUANT_UnitTest.mq5`, `tests/test_dd_lock_regression.ps1`, `tests/TEST_REPORT.md`, `DEVELOPMENT_STATE.md`, `quality/RELEASE_GATES.md`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
@@ -35,7 +42,7 @@ All timestamps use `Asia/Bangkok (UTC+07:00)`.
   - Updated `quality/RELEASE_GATES.md` with honest V1.0.0 gate statuses (`PASS`/`NOT RUN`/`NOT APPLICABLE`). Checked GitHub Actions: `NOT CONFIGURED`.
 - Reason: Complete V1.0.0 Release Readiness, Hardening & DD Lock Correction on `hardening/v1.0.0-audit`.
 - Validation: MetaEditor64 `5.0.0.6410` compiled `AURUM_QUANT_AI.mq5` (0 errors, 0 warnings, 5066 ms; SHA256 `F88C24677BD1653F32B0400380C925F275B623D8257212F3AD594A31266E4AA2`) and `AURUM_QUANT_UnitTest.mq5` (0 errors, 0 warnings, 1921 ms; SHA256 `0650B8927C20259099CEFD969FC1BC15E41E19BC70343876718BC97D81C55865`). `static_checks.ps1`: PASS=12, FAIL=0. `test_risk_math.ps1`: PASS=9, FAIL=0. `test_hardening_regression.ps1`: PASS=16, FAIL=0. `test_dd_lock_regression.ps1`: PASS=18, FAIL=0. MT5 Runtime UnitTest, Strategy Tester, and Exness Demo forward test: NOT RUN.
-- Commit: pushed to `origin/hardening/v1.0.0-audit` (PR to `main`; do not auto-merge).
+- Commit: `9091561` (pushed to `origin/hardening/v1.0.0-audit`).
 
 ## 2026-12-13 11:52:27 +07:00 — [fix] Audit & hardening pass on branch hardening/v1.0.0-audit
 - Files: `mql5/Include/AurumQuant/AQ_Types.mqh`, `mql5/Include/AurumQuant/AQ_ExecutionEngine.mqh`, `mql5/Include/AurumQuant/AQ_PositionManager.mqh`, `mql5/Include/AurumQuant/AQ_RiskGuardian.mqh`, `mql5/Experts/AURUM_QUANT_AI.mq5`, `tests/AURUM_QUANT_UnitTest.mq5`, `tests/test_hardening_regression.ps1`, `tests/TEST_REPORT.md`, `DEVELOPMENT_STATE.md`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
