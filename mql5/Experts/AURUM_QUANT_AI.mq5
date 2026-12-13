@@ -30,6 +30,8 @@ input ulong             InpMagicNumber          = 2026121301;          // Unique
 input bool              InpAllowLiveTrading     = false;               // Explicit Live-Account Enable (default FALSE)
 input string            InpLiveAuthPhrase       = "";                  // Required on Real: ENABLE_LIVE_TRADING_AURUM
 input bool              InpKillSwitch           = false;               // Emergency Stop (blocks new orders)
+input bool              InpManualDemoResetDailyDD = false;             // DEMO-ONLY Manual Daily DD Reset (default FALSE)
+input string            InpDemoResetConfirmPhrase = "";                // Required for Demo Reset: RESET_DEMO_DAILY_DD
 
 input group "=== Risk Management (NO Martingale / NO Grid) ==="
 input double            InpRiskPerTradePct      = 0.25;                // Risk per trade (% equity, default 0.25)
@@ -148,17 +150,26 @@ void RefreshUI(const double spread_pts)
    double t_dd = g_risk.ComputeTotalDrawdownPct(st, eq);
    int open_pos = g_risk.CountOpenPositions(spec.symbol, g_cfg.magic_number);
 
+   datetime now_srv = TimeCurrent();
+   datetime next_reset = g_store.NextDailyResetTime(now_srv);
+   string lock_reason = (StringLen(st.lock_reason) > 0) ? st.lock_reason : "NONE";
+
    string acc_mode = (spec.is_real ? "REAL" : "DEMO") + "/" + (spec.is_hedging ? "HEDG" : "NETT");
    string trade_state = "ACTIVE";
    if(g_cfg.kill_switch)
       trade_state = "KILL_SWITCH";
    else if(spec.is_real && (!g_cfg.allow_live_trading || g_cfg.live_auth_phrase != AQ_LIVE_AUTH_PHRASE))
       trade_state = "LIVE_LOCKED";
-   else if(st.daily_dd_locked || st.total_dd_locked)
-      trade_state = "DD_LOCKED";
+   else if(st.total_dd_locked)
+      trade_state = "TOTAL_DD_LOCKED";
+   else if(st.daily_dd_locked)
+      trade_state = "DAILY_DD_LOCKED";
 
    g_tel.UpdatePanel(trade_state, spec.symbol, acc_mode, g_last_regime,
-                     g_last_risk_status, d_dd, t_dd, open_pos, spread_pts, g_last_decision);
+                     g_last_risk_status,
+                     d_dd, g_cfg.daily_dd_stop_pct, st.daily_dd_locked, st.daily_dd_lock_time,
+                     t_dd, g_cfg.total_dd_stop_pct, st.total_dd_locked, st.total_dd_lock_time,
+                     lock_reason, next_reset, now_srv, open_pos, spread_pts, g_last_decision);
   }
 
 //+------------------------------------------------------------------+
@@ -184,6 +195,16 @@ int OnInit()
      }
 
    g_store.Initialize(spec.symbol, g_cfg.magic_number, g_cfg.enable_journal);
+   g_tel.Log("INFO", "StateStore: " + g_store.LastInitMessage());
+
+   if(InpManualDemoResetDailyDD)
+     {
+      string reset_msg = "";
+      bool confirmed = (InpDemoResetConfirmPhrase == AQ_DEMO_RESET_PHRASE);
+      bool ok = g_store.ManualDemoResetDailyLock(spec.is_demo, confirmed, AccountInfoDouble(ACCOUNT_EQUITY), reset_msg);
+      g_tel.Log(ok ? "WARN" : "ERROR", "ManualDemoResetDailyDD: " + reset_msg);
+     }
+
    g_posmgr.Initialize(spec.symbol, g_cfg.magic_number);
 
    if(spec.is_real && (!g_cfg.allow_live_trading || g_cfg.live_auth_phrase != AQ_LIVE_AUTH_PHRASE))

@@ -103,6 +103,44 @@ void OnStart()
    // Cleanup test file
    FileDelete(pm1.MetaFile(), FILE_COMMON);
 
+   // Regression: StateStore DD Lock lifecycle (sticky, restart, new day, Total DD persists, identity mismatch, corrupt)
+   ulong dd_login = 77700001;
+   ulong dd_magic = 77700002;
+   string dd_sym  = "TESTDDXAU";
+   CAQStateStore ss1;
+   ss1.InitializeForKey(dd_login, dd_sym, dd_magic, false);
+   FileDelete(ss1.StateFile(), FILE_COMMON);
+   ss1.InitializeForKey(dd_login, dd_sym, dd_magic, false);
+   Check(!ss1.State().daily_dd_locked && !ss1.State().total_dd_locked, "DD Lock fresh state unlocked");
+
+   datetime day1 = D'2026.12.13 10:00:00';
+   ss1.UpdateEquityAnchors(3000.0, day1);
+   ss1.SetDailyDDLocked(true, day1);
+   Check(ss1.State().daily_dd_locked && ss1.State().lock_reason == "DAILY_DD_STOP", "Daily DD Lock activates with reason");
+
+   // Same server day lower DD must NOT unlock
+   ss1.UpdateEquityAnchors(2980.0, day1 + 3600);
+   Check(ss1.State().daily_dd_locked, "Daily DD Lock remains sticky on same server day");
+
+   // Restart during locked day preserves lock
+   CAQStateStore ss2;
+   ss2.InitializeForKey(dd_login, dd_sym, dd_magic, false);
+   Check(ss2.State().daily_dd_locked && ss2.State().daily_dd_lock_time > 0, "Daily DD Lock + lock_time survive restart");
+
+   // Identity mismatch must be rejected
+   string mismatch_reason = "";
+   Check(!ss2.Load(dd_login + 1, dd_sym, dd_magic, mismatch_reason) && StringFind(mismatch_reason, "IDENTITY_MISMATCH") >= 0,
+         "StateStore rejects mismatched Account Login");
+
+   // Total DD Lock must NOT clear on new server day; Daily DD Lock MUST clear on new server day
+   ss2.SetTotalDDLocked(true, day1 + 7200);
+   datetime day2 = D'2026.12.14 00:05:00';
+   ss2.UpdateEquityAnchors(2990.0, day2);
+   Check(!ss2.State().daily_dd_locked, "New server day resets Daily DD Lock");
+   Check(ss2.State().total_dd_locked && ss2.State().lock_reason == "TOTAL_DD_STOP", "Total DD Lock persists across new server day");
+
+   FileDelete(ss1.StateFile(), FILE_COMMON);
+
    PrintFormat("=== UNIT TEST SUMMARY: PASS=%d FAIL=%d ===", g_pass, g_fail);
   }
 //+------------------------------------------------------------------+

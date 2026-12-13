@@ -90,7 +90,16 @@ public:
                                  const ENUM_AQ_REGIME regime,
                                  const string risk_status,
                                  const double daily_dd_pct,
+                                 const double daily_dd_limit,
+                                 const bool   daily_locked,
+                                 const datetime daily_lock_time,
                                  const double total_dd_pct,
+                                 const double total_dd_limit,
+                                 const bool   total_locked,
+                                 const datetime total_lock_time,
+                                 const string lock_reason,
+                                 const datetime next_reset_srv,
+                                 const datetime now_srv,
                                  const int open_pos,
                                  const double spread_pts,
                                  const string last_decision)
@@ -98,31 +107,55 @@ public:
       if(!m_show_panel)
          return;
 
-      string hash = StringFormat("%s|%s|%s|%d|%s|%.2f|%.2f|%d|%.1f|%s",
+      string srv_str = (now_srv > 0) ? TimeToString(now_srv, TIME_DATE | TIME_MINUTES) : "UNKNOWN";
+      string hash = StringFormat("%s|%s|%s|%d|%s|%.2f|%d|%.2f|%d|%s|%I64d|%s|%d|%.1f|%s",
                                  trading_state, symbol, account_mode, (int)regime,
-                                 risk_status, daily_dd_pct, total_dd_pct, open_pos, spread_pts, last_decision);
+                                 risk_status, daily_dd_pct, daily_locked ? 1 : 0,
+                                 total_dd_pct, total_locked ? 1 : 0, lock_reason,
+                                 (long)next_reset_srv, srv_str, open_pos, spread_pts, last_decision);
       if(hash == m_last_panel_hash)
          return;
       m_last_panel_hash = hash;
 
       const int x = 14;
       const int y = 24;
-      const int w = 310;
-      const int h = 158;
+      const int w = 415;
+      const int h = 232;
 
       CreateRect(AQ_PANEL_PREFIX + "BG", x, y, w, h, C'18,22,30', C'65,80,105');
 
       color state_clr = (StringFind(trading_state, "ACTIVE") >= 0) ? clrLimeGreen : clrOrange;
+      if(daily_locked || total_locked) state_clr = clrTomato;
       color risk_clr  = (StringFind(risk_status, "OK") >= 0) ? clrPaleGreen : clrTomato;
 
-      CreateLabel(AQ_PANEL_PREFIX + "TITLE", x + 10, y + 8,  AQ_PRODUCT_NAME + " v" + AQ_VERSION, clrGold, 9);
-      CreateLabel(AQ_PANEL_PREFIX + "STATE", x + 10, y + 28, "State   : " + trading_state, state_clr, 8);
-      CreateLabel(AQ_PANEL_PREFIX + "SYM",   x + 10, y + 46, "Symbol  : " + symbol + " [" + account_mode + "]", clrWhiteSmoke, 8);
-      CreateLabel(AQ_PANEL_PREFIX + "REG",   x + 10, y + 64, "Regime  : " + AQ_RegimeToString(regime), clrDeepSkyBlue, 8);
-      CreateLabel(AQ_PANEL_PREFIX + "RISK",  x + 10, y + 82, "Risk    : " + risk_status, risk_clr, 8);
-      CreateLabel(AQ_PANEL_PREFIX + "DD",    x + 10, y + 100,StringFormat("DD D/T  : %.2f%% / %.2f%% | Pos: %d", daily_dd_pct, total_dd_pct, open_pos), clrLightGray, 8);
-      CreateLabel(AQ_PANEL_PREFIX + "SPR",   x + 10, y + 118,StringFormat("Spread  : %.1f pts", spread_pts), clrLightGray, 8);
-      CreateLabel(AQ_PANEL_PREFIX + "DEC",   x + 10, y + 136,"Last    : " + StringSubstr(last_decision, 0, 32), clrWheat, 8);
+      string lock_time_str = "-";
+      if(total_locked && total_lock_time > 0)
+         lock_time_str = TimeToString(total_lock_time, TIME_DATE | TIME_MINUTES);
+      else if(daily_locked && daily_lock_time > 0)
+         lock_time_str = TimeToString(daily_lock_time, TIME_DATE | TIME_MINUTES);
+
+      string reset_str = (next_reset_srv > 0) ? TimeToString(next_reset_srv, TIME_DATE | TIME_MINUTES) : "-";
+
+      string sticky_note = "";
+      if(total_locked)
+         sticky_note = "TOTAL DD LOCKED - Manual review required.";
+      else if(daily_locked && daily_dd_pct < daily_dd_limit)
+         sticky_note = "STICKY DAILY LOCK - Earlier event; resets next server day.";
+      else if(daily_locked)
+         sticky_note = "DAILY DD LOCKED - Loss limit hit; resets next server day.";
+
+      CreateLabel(AQ_PANEL_PREFIX + "TITLE",  x + 10, y + 8,   AQ_PRODUCT_NAME + " v" + AQ_VERSION, clrGold, 9);
+      CreateLabel(AQ_PANEL_PREFIX + "STATE",  x + 10, y + 28,  "State      : " + trading_state + " | Risk: " + risk_status, state_clr, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "SYM",    x + 10, y + 46,  "Symbol     : " + symbol + " [" + account_mode + "]", clrWhiteSmoke, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "REG",    x + 10, y + 64,  "Regime     : " + AQ_RegimeToString(regime) + StringFormat(" | Pos: %d | Spr: %.1f", open_pos, spread_pts), clrDeepSkyBlue, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "DDD",    x + 10, y + 84,  StringFormat("DAILY DD   : %.2f%% / %.2f%% [%s]", daily_dd_pct, daily_dd_limit, daily_locked ? "LOCKED" : "UNLOCKED"), daily_locked ? clrTomato : clrPaleGreen, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "TDD",    x + 10, y + 102, StringFormat("TOTAL DD   : %.2f%% / %.2f%% [%s]", total_dd_pct, total_dd_limit, total_locked ? "LOCKED" : "UNLOCKED"), total_locked ? clrTomato : clrPaleGreen, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "LRSN",   x + 10, y + 120, "Lock Reason: " + lock_reason, (daily_locked || total_locked) ? clrOrange : clrLightGray, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "LTIME",  x + 10, y + 138, "Lock Time  : " + lock_time_str, clrLightGray, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "RESET",  x + 10, y + 156, "Next Reset : " + reset_str + " (server)", clrLightGray, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "SRV",    x + 10, y + 174, "Server Time: " + srv_str, clrLightGray, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "DEC",    x + 10, y + 192, "Last       : " + StringSubstr(last_decision, 0, 42), risk_clr, 8);
+      CreateLabel(AQ_PANEL_PREFIX + "NOTE",   x + 10, y + 210, StringSubstr(sticky_note, 0, 56), clrGold, 8);
      }
 
    void              DestroyPanel() const

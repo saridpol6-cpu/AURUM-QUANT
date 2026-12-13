@@ -185,24 +185,38 @@ public:
          return res;
         }
 
-      store.UpdateEquityAnchors(equity, TimeCurrent());
+      datetime now_srv = TimeCurrent();
+      store.UpdateEquityAnchors(equity, now_srv);
       AQ_PersistedState st = store.State();
 
       double daily_dd = ComputeDailyDrawdownPct(st, equity);
       if(st.daily_dd_locked || daily_dd >= cfg.daily_dd_stop_pct)
         {
-         store.SetDailyDDLocked(true);
+         bool newly_locked = !st.daily_dd_locked;
+         store.SetDailyDDLocked(true, now_srv);
+         datetime next_reset = store.NextDailyResetTime(now_srv);
          res.reason = AQ_REASON_DAILY_DD_STOP;
-         res.detail = StringFormat("Daily DD %.2f%% >= %.2f%%", daily_dd, cfg.daily_dd_stop_pct);
+         if(!newly_locked && daily_dd < cfg.daily_dd_stop_pct)
+            res.detail = StringFormat("Sticky DAILY_DD_STOP (now %.2f%% < %.2f%%); resets %s",
+                                      daily_dd, cfg.daily_dd_stop_pct, TimeToString(next_reset, TIME_DATE | TIME_MINUTES));
+         else
+            res.detail = StringFormat("Daily DD %.2f%% >= %.2f%%; resets %s",
+                                      daily_dd, cfg.daily_dd_stop_pct, TimeToString(next_reset, TIME_DATE | TIME_MINUTES));
          return res;
         }
 
       double total_dd = ComputeTotalDrawdownPct(st, equity);
       if(st.total_dd_locked || total_dd >= cfg.total_dd_stop_pct)
         {
-         store.SetTotalDDLocked(true);
+         bool newly_total = !st.total_dd_locked;
+         store.SetTotalDDLocked(true, now_srv);
          res.reason = AQ_REASON_TOTAL_DD_STOP;
-         res.detail = StringFormat("Total DD %.2f%% >= %.2f%%", total_dd, cfg.total_dd_stop_pct);
+         if(!newly_total && total_dd < cfg.total_dd_stop_pct)
+            res.detail = StringFormat("Sticky TOTAL_DD_STOP (now %.2f%% < %.2f%%); manual review required",
+                                      total_dd, cfg.total_dd_stop_pct);
+         else
+            res.detail = StringFormat("Total DD %.2f%% >= %.2f%%; manual review required",
+                                      total_dd, cfg.total_dd_stop_pct);
          return res;
         }
 

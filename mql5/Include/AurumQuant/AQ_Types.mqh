@@ -11,6 +11,7 @@
 #define AQ_PRODUCT_NAME       "AURUM QUANT AI"
 #define AQ_VERSION            "1.0.0"
 #define AQ_LIVE_AUTH_PHRASE   "ENABLE_LIVE_TRADING_AURUM"
+#define AQ_DEMO_RESET_PHRASE  "RESET_DEMO_DAILY_DD"
 #define AQ_MAX_JOURNAL_BYTES  (2 * 1024 * 1024)
 #define AQ_EPS                1e-9
 
@@ -407,7 +408,10 @@ struct AQ_PersistedState
    double            day_start_equity;
    double            equity_hwm;          // High-water mark for total DD
    bool              daily_dd_locked;
+   datetime          daily_dd_lock_time;  // Server time when daily DD lock triggered
    bool              total_dd_locked;
+   datetime          total_dd_lock_time;  // Server time when total DD lock triggered
+   string            lock_reason;         // DAILY_DD_STOP / TOTAL_DD_STOP / NONE
    datetime          last_entry_bar_time;
    string            last_setup_id;
    int               total_decisions;
