@@ -46,7 +46,7 @@ public:
       return count;
      }
 
-   double EstimateOpenRiskPct(const CAQSymbolAdapter &sym, const ulong magic, const double equity) const
+   double EstimateOpenRiskPct(const CAQSymbolAdapter &sym, const ulong magic, const double equity, const double commission_per_lot_rt = 0.0) const
      {
       if(equity <= AQ_EPS)
          return 100.0;
@@ -77,13 +77,16 @@ public:
          if(OrderCalcProfit(otype, psym, vol, open_p, sl_p, loss))
            {
             if(loss < 0.0)
-               total_risk_cash += MathAbs(loss);
+               total_risk_cash += MathAbs(loss) + MathMax(0.0, commission_per_lot_rt) * vol;
            }
          else if(psym == sym.Symbol())
            {
             AQ_SymbolSpec spec = sym.Spec();
-            double ticks = MathAbs(open_p - sl_p) / spec.tick_size;
-            total_risk_cash += ticks * spec.tick_value * vol;
+            if(spec.tick_size > AQ_EPS && spec.tick_value > AQ_EPS)
+              {
+               double ticks = MathAbs(open_p - sl_p) / spec.tick_size;
+               total_risk_cash += ticks * spec.tick_value * vol + MathMax(0.0, commission_per_lot_rt) * vol;
+              }
            }
         }
       return total_risk_cash / equity * 100.0;
@@ -315,8 +318,8 @@ public:
          return res;
         }
 
-      // 11. Aggregate open risk check across all positions with this magic
-      double open_risk_pct = EstimateOpenRiskPct(sym, cfg.magic_number, equity);
+      // 11. Aggregate open risk check across all positions with this magic (including commission)
+      double open_risk_pct = EstimateOpenRiskPct(sym, cfg.magic_number, equity, cfg.commission_per_lot_rt);
       if((open_risk_pct + actual_risk_pct) > cfg.max_agg_risk_pct + 0.001)
         {
          res.reason = AQ_REASON_AGG_RISK_EXCEEDED;

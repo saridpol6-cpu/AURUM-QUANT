@@ -174,6 +174,37 @@ string AQ_MacroToString(const ENUM_AQ_MACRO_STATE state)
      }
   }
 
+string AQ_RetcodeToString(const uint rc)
+  {
+   switch(rc)
+     {
+      case TRADE_RETCODE_DONE:               return "DONE";
+      case TRADE_RETCODE_DONE_PARTIAL:       return "DONE_PARTIAL";
+      case TRADE_RETCODE_PLACED:             return "PLACED";
+      case TRADE_RETCODE_REQUOTE:            return "REQUOTE";
+      case TRADE_RETCODE_REJECT:             return "REJECT";
+      case TRADE_RETCODE_CANCEL:             return "CANCEL";
+      case TRADE_RETCODE_ERROR:              return "ERROR";
+      case TRADE_RETCODE_TIMEOUT:            return "TIMEOUT";
+      case TRADE_RETCODE_INVALID:            return "INVALID";
+      case TRADE_RETCODE_INVALID_VOLUME:     return "INVALID_VOLUME";
+      case TRADE_RETCODE_INVALID_PRICE:      return "INVALID_PRICE";
+      case TRADE_RETCODE_INVALID_STOPS:      return "INVALID_STOPS";
+      case TRADE_RETCODE_TRADE_DISABLED:     return "TRADE_DISABLED";
+      case TRADE_RETCODE_MARKET_CLOSED:      return "MARKET_CLOSED";
+      case TRADE_RETCODE_NO_MONEY:           return "NO_MONEY";
+      case TRADE_RETCODE_PRICE_CHANGED:      return "PRICE_CHANGED";
+      case TRADE_RETCODE_PRICE_OFF:          return "PRICE_OFF";
+      case TRADE_RETCODE_INVALID_EXPIRATION: return "INVALID_EXPIRATION";
+      case TRADE_RETCODE_INVALID_FILL:       return "INVALID_FILL";
+      case TRADE_RETCODE_CONNECTION:         return "CONNECTION";
+      case TRADE_RETCODE_FROZEN:             return "FROZEN";
+      case TRADE_RETCODE_TOO_MANY_REQUESTS:  return "TOO_MANY_REQUESTS";
+      case TRADE_RETCODE_NO_CHANGES:         return "NO_CHANGES";
+      default:                               return StringFormat("RC_%u", rc);
+     }
+  }
+
 //+------------------------------------------------------------------+
 //| Configuration struct                                             |
 //+------------------------------------------------------------------+
@@ -388,10 +419,12 @@ struct AQ_PersistedState
 struct AQ_TradeExecResult
   {
    bool              success;
+   bool              partial_fill;
    uint              retcode;
    ulong             order_ticket;
    ulong             deal_ticket;
    ulong             position_ticket;
+   double            requested_volume;
    double            executed_volume;
    double            executed_price;
    string            comment;

@@ -12,6 +12,8 @@
 #include <AurumQuant/AQ_StateStore.mqh>
 #include <AurumQuant/AQ_RegimeDetector.mqh>
 #include <AurumQuant/AQ_RiskGuardian.mqh>
+#include <AurumQuant/AQ_ExecutionEngine.mqh>
+#include <AurumQuant/AQ_PositionManager.mqh>
 
 int g_pass = 0;
 int g_fail = 0;
@@ -75,6 +77,31 @@ void OnStart()
    f.bb_width_avg_m5 = 0.006;
    reg = det.Classify(s, f);
    Check(reg.regime == AQ_REGIME_RANGE_REVERSION, "RegimeDetector classifies RANGE_REVERSION");
+
+   // Regression: retcode string mapping
+   Check(AQ_RetcodeToString(TRADE_RETCODE_DONE_PARTIAL) == "DONE_PARTIAL", "Retcode DONE_PARTIAL label");
+   Check(AQ_RetcodeToString(TRADE_RETCODE_INVALID_FILL) == "INVALID_FILL", "Retcode INVALID_FILL label");
+   Check(AQ_RetcodeToString(TRADE_RETCODE_FROZEN) == "FROZEN", "Retcode FROZEN label");
+
+   // Regression: PositionManager persist/restore initial_r_price & partial_done across restart
+   ulong test_login = 99999999;
+   ulong test_magic = 88888888;
+   ulong test_pos_id = 77771234;
+   CAQPositionManager pm1;
+   pm1.InitializeForKey(test_login, "TESTXAU", test_magic);
+   Check(pm1.RegisterOpenedPosition(test_pos_id, 2650.00, 2647.50), "PositionManager persists initial R");
+   Check(!pm1.HasPartialDone(test_pos_id), "partial_done defaults to false");
+   Check(pm1.MarkPartialDone(test_pos_id), "PositionManager persists partial_done=true");
+
+   // Duplicate register must NOT overwrite initial R
+   pm1.RegisterOpenedPosition(test_pos_id, 2655.00, 2640.00);
+   CAQPositionManager pm2;
+   pm2.InitializeForKey(test_login, "TESTXAU", test_magic);
+   Check(MathAbs(pm2.GetInitialR(test_pos_id) - 2.50) < 1e-6, "PositionManager restores exact initial R after restart");
+   Check(pm2.HasPartialDone(test_pos_id), "PositionManager restores partial_done=true (blocks duplicate partial close)");
+
+   // Cleanup test file
+   FileDelete(pm1.MetaFile(), FILE_COMMON);
 
    PrintFormat("=== UNIT TEST SUMMARY: PASS=%d FAIL=%d ===", g_pass, g_fail);
   }

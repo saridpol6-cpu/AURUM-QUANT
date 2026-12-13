@@ -184,6 +184,7 @@ int OnInit()
      }
 
    g_store.Initialize(spec.symbol, g_cfg.magic_number, g_cfg.enable_journal);
+   g_posmgr.Initialize(spec.symbol, g_cfg.magic_number);
 
    if(spec.is_real && (!g_cfg.allow_live_trading || g_cfg.live_auth_phrase != AQ_LIVE_AUTH_PHRASE))
       g_tel.Log("WARN", "REAL account detected — NEW ENTRIES LOCKED pending explicit live authorization.");
@@ -208,6 +209,7 @@ void OnDeinit(const int reason)
    EventKillTimer();
    g_factors.Deinitialize();
    g_store.Save();
+   g_posmgr.SaveTracks();
    g_tel.DestroyPanel();
    g_tel.Log("INFO", StringFormat("Deinitialized reason=%d", reason));
   }
@@ -247,10 +249,11 @@ void OnTradeTransaction(const MqlTradeTransaction &trans,
          double price  = HistoryDealGetDouble(trans.deal, DEAL_PRICE);
          double profit = HistoryDealGetDouble(trans.deal, DEAL_PROFIT);
          long entry    = HistoryDealGetInteger(trans.deal, DEAL_ENTRY);
-         g_tel.Log("INFO", StringFormat("Deal reconciled ticket=%I64u entry=%d vol=%.2f price=%.5f profit=%.2f",
-                   trans.deal, (int)entry, vol, price, profit));
+         ulong pos_id  = (ulong)HistoryDealGetInteger(trans.deal, DEAL_POSITION_ID);
+         g_tel.Log("INFO", StringFormat("Deal reconciled deal=%I64u pos_id=%I64u entry=%d vol=%.2f price=%.5f profit=%.2f",
+                   trans.deal, pos_id, (int)entry, vol, price, profit));
          g_store.JournalEvent("DEAL", g_last_regime, AQ_DIR_NONE, 0.0, vol, price, 0.0, 0.0,
-                              AQ_REASON_NONE, StringFormat("deal=%I64u entry=%d profit=%.2f", trans.deal, (int)entry, profit));
+                              AQ_REASON_NONE, StringFormat("deal=%I64u pos_id=%I64u entry=%d profit=%.2f", trans.deal, pos_id, (int)entry, profit));
         }
      }
   }
@@ -321,16 +324,21 @@ void OnTick()
    AQ_TradeExecResult eres = g_exec.OpenMarket(g_cfg, g_sym, sig, risk.volume);
    if(eres.success)
      {
-      g_last_decision = StringFormat("SENT %s %.2f", AQ_DirectionToString(sig.direction), eres.executed_volume);
+      if(eres.position_ticket > 0)
+         g_posmgr.RegisterOpenedPosition(eres.position_ticket, eres.executed_price > 0.0 ? eres.executed_price : sig.entry_price, sig.sl_price);
+      g_last_decision = StringFormat("SENT %s %.2f%s", AQ_DirectionToString(sig.direction), eres.executed_volume, eres.partial_fill ? " (PF)" : "");
       g_store.RecordDecision(true, true, sig.signal_bar_time, sig.setup_id);
       g_store.JournalEvent("OPEN", reg.regime, sig.direction, sig.conviction, eres.executed_volume,
                            eres.executed_price, sig.sl_price,
                            (g_cfg.tp_mode == AQ_TP_HYBRID_PARTIAL ? sig.tp2_price : sig.tp1_price),
                            AQ_REASON_SIGNAL_APPROVED,
-                           StringFormat("rc=%u order=%I64u deal=%I64u %s", eres.retcode, eres.order_ticket, eres.deal_ticket, sig.rationale));
-      g_tel.Log("INFO", StringFormat("Order OPEN OK dir=%s vol=%.2f price=%.5f sl=%.5f tp1=%.5f tp2=%.5f risk=%.2f%% rc=%u",
-                AQ_DirectionToString(sig.direction), eres.executed_volume, eres.executed_price,
-                sig.sl_price, sig.tp1_price, sig.tp2_price, risk.risk_pct_actual, eres.retcode));
+                           StringFormat("rc=%u order=%I64u deal=%I64u pos=%I64u pf=%d %s",
+                                        eres.retcode, eres.order_ticket, eres.deal_ticket, eres.position_ticket,
+                                        eres.partial_fill ? 1 : 0, sig.rationale));
+      g_tel.Log("INFO", StringFormat("Order OPEN OK dir=%s vol=%.2f/%.2f pf=%d pos=%I64u price=%.5f sl=%.5f tp1=%.5f tp2=%.5f risk=%.2f%% %s",
+                AQ_DirectionToString(sig.direction), eres.executed_volume, eres.requested_volume,
+                eres.partial_fill ? 1 : 0, eres.position_ticket, eres.executed_price,
+                sig.sl_price, sig.tp1_price, sig.tp2_price, risk.risk_pct_actual, eres.comment));
      }
    else
      {
