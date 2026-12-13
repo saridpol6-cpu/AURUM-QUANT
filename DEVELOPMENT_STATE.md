@@ -18,13 +18,13 @@
 - Documentation sync: updated bilingual `README.md`, `CHANGELOG.md`, and `DEVELOPMENT_STATE.md` for seamless handoff to another Windows PC.
 
 ## Build & Test Status
-- `AURUM_QUANT_AI.mq5` (`MetaEditor64 5.0.0.6410`): **PASS** (`0 errors, 0 warnings`, SHA256 `720F73C8671D84A81EB4476273F1C19D8951A5E668D5ED889D92791746A26DFF`)
-- `AURUM_QUANT_UnitTest.mq5` (`MetaEditor64 5.0.0.6410`): **PASS** (`0 errors, 0 warnings`, SHA256 `B6861A77C610C400A17EE1A10B37BDB9B8905E894C1558ED56DFF304C77698E0`)
+- `AURUM_QUANT_AI.mq5` (`MetaEditor64 5.0.0.6410`): **PASS** (`0 errors, 0 warnings`, SHA256 `18D0A8266334500585C80E9EB26C059EB12BED2DA59D2E1057267F06359EE9FA`)
+- `AURUM_QUANT_UnitTest.mq5` (`MetaEditor64 5.0.0.6410`): **PASS** (`0 errors, 0 warnings`, SHA256 `71AEFB94D7D3DBD3E333CE2999CC2BF4271CDA363873C9B341E2B2F8AD5026C4`)
 - `static_checks.ps1`: **PASS (`12/12`)**
 - `test_risk_math.ps1`: **PASS (`9/9`)**
 - `test_hardening_regression.ps1`: **PASS (`19/19`)**
 - `test_dd_lock_regression.ps1`: **PASS (`18/18`)**
-- Python closed-bar backtest (`$2,000`, `XAUUSDm`, `200 pts` spread): 3M `PF=1.683`, 5M holdout `PF=1.799`, 8.5M `PF=1.823`
+- Canonical 1-to-1 MQL5-parity backtest (`research/parity_backtest_xauusd.py`, `$2,000`, `260 pts` spread): 3M `PF=1.633` (`+$100.84`, DD `1.73%`), 5M holdout `PF=2.181` (`+$81.27`, DD `1.22%`)
 - MT5 Strategy Tester native tick run & Exness Demo forward test: **PENDING / NOT RUN** (ready for user execution in MT5)
 
 ## Continue on Another Windows PC

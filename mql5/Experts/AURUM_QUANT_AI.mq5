@@ -55,10 +55,12 @@ input int               InpRolloverStartHour    = 23;                  // Rollov
 input int               InpRolloverEndHour      = 1;                   // Rollover end (server hour)
 
 input group "=== Position Management & Hybrid TP ==="
-input double            InpBreakEvenTriggerR    = 0.80;                // Break-even trigger (R)
+input double            InpSlAtrMult            = 1.80;                // Initial SL distance (M5 ATR mult)
+input double            InpBreakEvenTriggerR    = 1.50;                // Break-even trigger (R)
 input double            InpBreakEvenOffsetPts   = 20.0;                // Break-even offset (points)
-input double            InpTrailActivateR       = 1.20;                // ATR trailing activation (R)
-input double            InpTrailAtrMult         = 1.00;                // ATR trailing multiplier
+input double            InpTrailActivateR       = 2.00;                // ATR trailing activation (R)
+input double            InpTrailAtrMult         = 1.60;                // ATR trailing multiplier
+input bool              InpManageOnBarClose     = true;                // Manage BE/Trail/Partial on closed M5 bar
 input ENUM_AQ_TP_MODE   InpTPMode               = AQ_TP_HYBRID_PARTIAL;// Take-profit mode
 input double            InpTP1RMultiple         = 1.50;                // TP1 / partial exit (R)
 input double            InpTP2RMultiple         = 2.80;                // TP2 / runner target (R)
@@ -129,10 +131,12 @@ void LoadConfig()
    g_cfg.rollover_start_hour   = MathMax(0, MathMin(23, InpRolloverStartHour));
    g_cfg.rollover_end_hour     = MathMax(0, MathMin(23, InpRolloverEndHour));
 
+   g_cfg.sl_atr_mult           = MathMax(0.80, InpSlAtrMult);
    g_cfg.be_trigger_r          = MathMax(0.20, InpBreakEvenTriggerR);
    g_cfg.be_offset_pts         = MathMax(0.0, InpBreakEvenOffsetPts);
    g_cfg.trail_activate_r      = MathMax(0.50, InpTrailActivateR);
    g_cfg.trail_atr_mult        = MathMax(0.30, InpTrailAtrMult);
+   g_cfg.manage_on_bar_close   = InpManageOnBarClose;
    g_cfg.tp_mode               = InpTPMode;
    g_cfg.tp1_r_multiple        = MathMax(0.50, InpTP1RMultiple);
    g_cfg.tp2_r_multiple        = MathMax(g_cfg.tp1_r_multiple, InpTP2RMultiple);
@@ -306,13 +310,20 @@ void OnTick()
    bool quote_ok = g_sym.GetLiveQuote(tick, g_cfg.stale_tick_seconds);
    double spread_pts = quote_ok ? g_sym.GetSpreadPoints(tick) : 0.0;
 
-   // 1. Always run Position Protection independently of signal modules
-   double atr_m5 = g_factors.GetCurrentAtrM5();
-   g_posmgr.Manage(g_cfg, g_sym, g_exec, g_tel, atr_m5);
-
-   // 2. Run expensive multi-timeframe signal analysis ONLY on new closed M5 bar
+   // 1. Check new closed M5 bar
    datetime bar_time = iTime(spec.symbol, PERIOD_M5, 0);
-   if(bar_time <= 0 || bar_time == g_last_m5_bar_time)
+   bool is_new_bar = (bar_time > 0 && bar_time != g_last_m5_bar_time);
+
+   // 2. Position Protection runs independently of signal modules
+   //    Hard SL/TP always remain active on the broker server; BE/Trail/Partial run on bar-close when parity mode is enabled.
+   if(!g_cfg.manage_on_bar_close || is_new_bar)
+     {
+      double atr_m5 = g_factors.GetCurrentAtrM5();
+      g_posmgr.Manage(g_cfg, g_sym, g_exec, g_tel, atr_m5);
+     }
+
+   // 3. Run expensive multi-timeframe signal analysis ONLY on new closed M5 bar
+   if(!is_new_bar)
      {
       RefreshUI(spread_pts);
       return;

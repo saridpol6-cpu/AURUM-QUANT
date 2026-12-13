@@ -217,7 +217,7 @@ public:
 
       // Compute deterministic SL / Hybrid TP anchored to ATR(M5) and structure
       double entry = (dir == AQ_DIR_BUY) ? tick.ask : tick.bid;
-      double atr_buf = f.atr_m5 * 1.4;
+      double atr_buf = f.atr_m5 * MathMax(0.8, cfg.sl_atr_mult);
       double min_stop = MathMax(sym.MinStopDistancePrice(), f.atr_m5 * 0.9);
       double sl_dist = MathMax(atr_buf, min_stop);
 

@@ -1,0 +1,528 @@
+{
+  "parity_check": {
+    "n": 109,
+    "longs": 0,
+    "shorts": 109,
+    "net": 122.03,
+    "gp": 521.3,
+    "gl": -399.27,
+    "pf": 1.306,
+    "wr": 46.8,
+    "dd_usd": 78.11,
+    "dd_pct": 3.58,
+    "t_lock": false,
+    "first5": [
+      {
+        "time": "2026-09-11 12:05:00+00:00",
+        "dir": "SELL",
+        "vol": 0.01,
+        "pnl": -6.003047306684493,
+        "reg": 1
+      },
+      {
+        "time": "2026-09-11 12:25:00+00:00",
+        "dir": "SELL",
+        "vol": 0.01,
+        "pnl": -6.595634108866761,
+        "reg": 1
+      },
+      {
+        "time": "2026-09-14 07:05:00+00:00",
+        "dir": "SELL",
+        "vol": 0.01,
+        "pnl": 4.478795255933619,
+        "reg": 1
+      },
+      {
+        "time": "2026-09-14 07:35:00+00:00",
+        "dir": "SELL",
+        "vol": 0.01,
+        "pnl": 18.375644516532702,
+        "reg": 1
+      },
+      {
+        "time": "2026-09-14 08:05:00+00:00",
+        "dir": "SELL",
+        "vol": 0.01,
+        "pnl": 19.400001056999827,
+        "reg": 1
+      }
+    ]
+  },
+  "top": [
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.8,
+        "be_trigger_r": 1.5,
+        "trail_activate_r": 2.0,
+        "trail_atr_mult": 1.6,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.8,
+        "require_h1_ema_align": false,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 35,
+        "longs": 0,
+        "shorts": 35,
+        "net": 100.84,
+        "gp": 260.04,
+        "gl": -159.2,
+        "pf": 1.633,
+        "wr": 40.0,
+        "dd_usd": 36.45,
+        "dd_pct": 1.73,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 19,
+        "longs": 14,
+        "shorts": 5,
+        "net": 81.27,
+        "gp": 150.08,
+        "gl": -68.81,
+        "pf": 2.181,
+        "wr": 52.6,
+        "dd_usd": 25.11,
+        "dd_pct": 1.22,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.8,
+        "be_trigger_r": 1.5,
+        "trail_activate_r": 2.0,
+        "trail_atr_mult": 1.6,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.8,
+        "require_h1_ema_align": true,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 35,
+        "longs": 0,
+        "shorts": 35,
+        "net": 100.84,
+        "gp": 260.04,
+        "gl": -159.2,
+        "pf": 1.633,
+        "wr": 40.0,
+        "dd_usd": 36.45,
+        "dd_pct": 1.73,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 19,
+        "longs": 14,
+        "shorts": 5,
+        "net": 81.27,
+        "gp": 150.08,
+        "gl": -68.81,
+        "pf": 2.181,
+        "wr": 52.6,
+        "dd_usd": 25.11,
+        "dd_pct": 1.22,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1,
+          2
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.8,
+        "be_trigger_r": 1.5,
+        "trail_activate_r": 2.0,
+        "trail_atr_mult": 1.6,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.8,
+        "require_h1_ema_align": false,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 35,
+        "longs": 0,
+        "shorts": 35,
+        "net": 100.84,
+        "gp": 260.04,
+        "gl": -159.2,
+        "pf": 1.633,
+        "wr": 40.0,
+        "dd_usd": 36.45,
+        "dd_pct": 1.73,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 19,
+        "longs": 14,
+        "shorts": 5,
+        "net": 80.79,
+        "gp": 150.08,
+        "gl": -69.29,
+        "pf": 2.166,
+        "wr": 52.6,
+        "dd_usd": 25.59,
+        "dd_pct": 1.24,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1,
+          2
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.8,
+        "be_trigger_r": 1.5,
+        "trail_activate_r": 2.0,
+        "trail_atr_mult": 1.6,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.8,
+        "require_h1_ema_align": true,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 35,
+        "longs": 0,
+        "shorts": 35,
+        "net": 100.84,
+        "gp": 260.04,
+        "gl": -159.2,
+        "pf": 1.633,
+        "wr": 40.0,
+        "dd_usd": 36.45,
+        "dd_pct": 1.73,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 19,
+        "longs": 14,
+        "shorts": 5,
+        "net": 80.79,
+        "gp": 150.08,
+        "gl": -69.29,
+        "pf": 2.166,
+        "wr": 52.6,
+        "dd_usd": 25.59,
+        "dd_pct": 1.24,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.8,
+        "be_trigger_r": 1.2,
+        "trail_activate_r": 1.6,
+        "trail_atr_mult": 1.3,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.8,
+        "require_h1_ema_align": false,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 38,
+        "longs": 0,
+        "shorts": 38,
+        "net": 109.36,
+        "gp": 278.02,
+        "gl": -168.66,
+        "pf": 1.648,
+        "wr": 42.1,
+        "dd_usd": 42.34,
+        "dd_pct": 1.98,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 19,
+        "longs": 14,
+        "shorts": 5,
+        "net": 64.28,
+        "gp": 133.22,
+        "gl": -68.94,
+        "pf": 1.932,
+        "wr": 52.6,
+        "dd_usd": 30.73,
+        "dd_pct": 1.5,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.8,
+        "be_trigger_r": 1.2,
+        "trail_activate_r": 1.6,
+        "trail_atr_mult": 1.3,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.8,
+        "require_h1_ema_align": true,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 38,
+        "longs": 0,
+        "shorts": 38,
+        "net": 109.36,
+        "gp": 278.02,
+        "gl": -168.66,
+        "pf": 1.648,
+        "wr": 42.1,
+        "dd_usd": 42.34,
+        "dd_pct": 1.98,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 19,
+        "longs": 14,
+        "shorts": 5,
+        "net": 64.28,
+        "gp": 133.22,
+        "gl": -68.94,
+        "pf": 1.932,
+        "wr": 52.6,
+        "dd_usd": 30.73,
+        "dd_pct": 1.5,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1,
+          2
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.8,
+        "be_trigger_r": 1.2,
+        "trail_activate_r": 1.6,
+        "trail_atr_mult": 1.3,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.8,
+        "require_h1_ema_align": false,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 38,
+        "longs": 0,
+        "shorts": 38,
+        "net": 109.36,
+        "gp": 278.02,
+        "gl": -168.66,
+        "pf": 1.648,
+        "wr": 42.1,
+        "dd_usd": 42.34,
+        "dd_pct": 1.98,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 19,
+        "longs": 14,
+        "shorts": 5,
+        "net": 63.8,
+        "gp": 133.22,
+        "gl": -69.42,
+        "pf": 1.919,
+        "wr": 52.6,
+        "dd_usd": 31.21,
+        "dd_pct": 1.52,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1,
+          2
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.8,
+        "be_trigger_r": 1.2,
+        "trail_activate_r": 1.6,
+        "trail_atr_mult": 1.3,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.8,
+        "require_h1_ema_align": true,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 38,
+        "longs": 0,
+        "shorts": 38,
+        "net": 109.36,
+        "gp": 278.02,
+        "gl": -168.66,
+        "pf": 1.648,
+        "wr": 42.1,
+        "dd_usd": 42.34,
+        "dd_pct": 1.98,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 19,
+        "longs": 14,
+        "shorts": 5,
+        "net": 63.8,
+        "gp": 133.22,
+        "gl": -69.42,
+        "pf": 1.919,
+        "wr": 52.6,
+        "dd_usd": 31.21,
+        "dd_pct": 1.52,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.4,
+        "be_trigger_r": 1.5,
+        "trail_activate_r": 2.0,
+        "trail_atr_mult": 1.6,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.4,
+        "require_h1_ema_align": false,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 47,
+        "longs": 0,
+        "shorts": 47,
+        "net": 109.76,
+        "gp": 286.59,
+        "gl": -176.83,
+        "pf": 1.621,
+        "wr": 46.8,
+        "dd_usd": 41.81,
+        "dd_pct": 1.96,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 33,
+        "longs": 21,
+        "shorts": 12,
+        "net": 47.73,
+        "gp": 184.3,
+        "gl": -136.57,
+        "pf": 1.349,
+        "wr": 42.4,
+        "dd_usd": 47.13,
+        "dd_pct": 2.28,
+        "t_lock": false
+      }
+    },
+    {
+      "cfg": {
+        "risk_pct": 0.45,
+        "max_positions": 1,
+        "allowed_regs": [
+          1
+        ],
+        "min_conviction": 0.7,
+        "sl_atr_mult": 1.4,
+        "be_trigger_r": 1.5,
+        "trail_activate_r": 2.0,
+        "trail_atr_mult": 1.6,
+        "tp1_r": 1.5,
+        "tp2_r": 2.8,
+        "cooldown": 3,
+        "max_ema20_atr_dist": 1.4,
+        "require_h1_ema_align": true,
+        "require_vwap_align": false,
+        "max_agg_risk_pct": 0.75
+      },
+      "m3": {
+        "n": 47,
+        "longs": 0,
+        "shorts": 47,
+        "net": 109.76,
+        "gp": 286.59,
+        "gl": -176.83,
+        "pf": 1.621,
+        "wr": 46.8,
+        "dd_usd": 41.81,
+        "dd_pct": 1.96,
+        "t_lock": false
+      },
+      "m5": {
+        "n": 33,
+        "longs": 21,
+        "shorts": 12,
+        "net": 47.73,
+        "gp": 184.3,
+        "gl": -136.57,
+        "pf": 1.349,
+        "wr": 42.4,
+        "dd_usd": 47.13,
+        "dd_pct": 2.28,
+        "t_lock": false
+      }
+    }
+  ]
+}

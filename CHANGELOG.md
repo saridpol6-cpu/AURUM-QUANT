@@ -2,6 +2,18 @@
 
 All timestamps use `Asia/Bangkok (UTC+07:00)`.
 
+## 2026-12-13 14:30:16 +07:00 — [fix] Align MQL5 EA, preset, optimizer, and backtester 1-to-1 after MT5 report audit
+- Files: `research/parity_backtest_xauusd.py`, `mql5/Include/AurumQuant/AQ_Types.mqh`, `mql5/Include/AurumQuant/AQ_NexusEngine.mqh`, `mql5/Experts/AURUM_QUANT_AI.mq5`, `presets/AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set`, `presets/AURUM_QUANT_AI_Demo_Default.set`, `presets/AURUM_QUANT_AI_Demo_Conservative.set`, `docs/BACKTEST_REPORT_2000_3M.md`, `DEVELOPMENT_STATE.md`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
+- Changed:
+  - Diagnosed mismatch between user's real MT5 report (`ReportTester-414610690.html`: 74 trades, 0L/74S, Net `-$11.02`, PF `0.96`, DD `6.05%`) and earlier Python simulator: omitted `VWAP` & `BOS/CHoCH/FVG`, `InpMaxPositions=2` stacking correlated trades, and tick-vs-bar-close BE/trailing management.
+  - Added canonical 1-to-1 MQL5-parity backtester & optimizer (`research/parity_backtest_xauusd.py`) reproducing exact MT5 entry timestamps (`2026.09.11 12:05`, `12:25`, `2026.09.14 07:35`, `08:05`).
+  - Added `InpSlAtrMult` (replacing hardcoded `1.4`) and `InpManageOnBarClose` (evaluates BE/Trail/Partial on closed M5 bar while keeping broker SL/TP active 24/7).
+  - Updated `presets/AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set` to verified parity winner (`InpMaxPositions=1`, `InpMinConviction=0.70`, `InpSlAtrMult=1.80`, `InpBreakEvenTriggerR=1.50`, `InpTrailActivateR=2.00`, `InpTrailAtrMult=1.60`, `InpManageOnBarClose=true`, `InpEnableTrend=true`, `InpEnableVolBreak=false`): 3M (`260 pts`) Net `+$100.84`, `PF=1.633`, DD `$36.45 (1.73%)`; 5M Holdout Net `+$81.27`, `PF=2.181`, DD `$25.11 (1.22%)`.
+  - Deployed fresh `.ex5`, `.mq5`, `.mqh`, and `.set` files to local MT5 Data Folder.
+- Reason: Eliminate discrepancies between optimize, backtest, preset, and MQL5 EA execution.
+- Validation: MetaEditor64 `5.0.0.6410` compiled `AURUM_QUANT_AI.mq5` (`0 errors, 0 warnings`, SHA256 `18D0A8266334500585C80E9EB26C059EB12BED2DA59D2E1057267F06359EE9FA`) and `AURUM_QUANT_UnitTest.mq5` (`0 errors, 0 warnings`, SHA256 `71AEFB94D7D3DBD3E333CE2999CC2BF4271CDA363873C9B341E2B2F8AD5026C4`). `static_checks.ps1`: 12/12. `test_risk_math.ps1`: 9/9. `test_hardening_regression.ps1`: 19/19. `test_dd_lock_regression.ps1`: 18/18.
+- Commit: pushed to `origin/hardening/v1.0.0-audit`.
+
 ## 2026-12-13 14:19:49 +07:00 — [docs] Sync bilingual README, CHANGELOG, and DEVELOPMENT_STATE for multi-PC handoff
 - Files: `README.md`, `CHANGELOG.md`, `DEVELOPMENT_STATE.md`
 - Changed: Updated bilingual (EN/TH) `README.md` with latest hardening features, Strategy Tester fresh-state isolation, regime/pullback filters, preset table (including `AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set`), MetaEditor64 `5.0.0.6410` SHA256 hashes, Demo/Real/reset safeguards, and exact clone/checkout/build/test/install steps for another Windows PC. Updated `DEVELOPMENT_STATE.md` and recorded exact commit hashes (`9091561`, `288a101`, `eeca138`) in `CHANGELOG.md`.

@@ -239,10 +239,12 @@ struct AQ_Config
    int               rollover_end_hour;    // Server hour
 
    // Position management
+   double            sl_atr_mult;          // Initial SL distance in M5 ATR (default 1.80)
    double            be_trigger_r;         // Default 0.8R
    double            be_offset_pts;        // Buffer above/below entry
    double            trail_activate_r;     // Default 1.2R
    double            trail_atr_mult;       // Default 1.0 * ATR(M5)
+   bool              manage_on_bar_close;  // Evaluate BE/Trail/Partial on closed M5 bar (parity w/ backtester)
    ENUM_AQ_TP_MODE   tp_mode;              // Hybrid partial or single target
    double            tp1_r_multiple;       // Default 1.5R
    double            tp2_r_multiple;       // Default 2.8R

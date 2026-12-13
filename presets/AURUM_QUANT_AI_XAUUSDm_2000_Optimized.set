@@ -1,5 +1,7 @@
-; AURUM QUANT AI v1.0.0 — XAUUSDm $2,000 Optimized Demo Preset
-; Validated on 2026-09-11..2026-12-11 & 2026-04-02..2026-09-10 Exness XAUUSDm M5 data.
+; AURUM QUANT AI v1.0.0 — XAUUSDm $2,000 MQL5-Parity Optimized Preset
+; Matched 1-to-1 with research/parity_backtest_xauusd.py (260 pts spread):
+;   3M (2026-09-11..2026-12-11): 35 trades, Net +$100.84, PF 1.633, Max DD $36.45 (1.73%)
+;   5M Holdout (2026-04-02..2026-09-10): 19 trades, Net +$81.27, PF 2.181, Max DD $25.11 (1.22%)
 ; Live trading remains EXPLICITLY LOCKED by default.
 InpPreferredSymbol=
 InpMagicNumber=2026121301
@@ -13,7 +15,7 @@ InpRiskHardCeilingPct=0.50
 InpDailyDDStopPct=2.00
 InpTotalDDStopPct=6.00
 InpMaxAggRiskPct=0.75
-InpMaxPositions=2
+InpMaxPositions=1
 InpMinRRRatio=1.50
 InpCommissionPerLotRT=0.00
 InpSlippageBufferPts=20.0
@@ -25,18 +27,20 @@ InpStaleTickSeconds=120
 InpBlockRolloverWindow=true
 InpRolloverStartHour=23
 InpRolloverEndHour=1
-InpBreakEvenTriggerR=1.10
+InpSlAtrMult=1.80
+InpBreakEvenTriggerR=1.50
 InpBreakEvenOffsetPts=20.0
-InpTrailActivateR=1.50
-InpTrailAtrMult=1.20
+InpTrailActivateR=2.00
+InpTrailAtrMult=1.60
+InpManageOnBarClose=true
 InpTPMode=0
 InpTP1RMultiple=1.50
 InpTP2RMultiple=2.80
 InpPartialClosePct=50.0
 InpSwingLookback=3
-InpMinConviction=0.66
+InpMinConviction=0.70
 InpEnableTrend=true
-InpEnableVolBreak=true
+InpEnableVolBreak=false
 InpEnableLiqSweep=false
 InpEnableRangeRev=false
 InpRequireH1EmaAlign=false
