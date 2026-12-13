@@ -66,7 +66,14 @@ input double            InpPartialClosePct      = 50.0;                // Partia
 
 input group "=== Strategy & UI ==="
 input int               InpSwingLookback        = 3;                   // Confirmed swing bars L/R (2..5)
-input double            InpMinConviction        = 0.55;                // NEXUS min conviction [0..1]
+input double            InpMinConviction        = 0.66;                // NEXUS min conviction [0..1]
+input bool              InpEnableTrend          = true;                // Enable TREND regime
+input bool              InpEnableVolBreak       = true;                // Enable VOL_BREAKOUT regime
+input bool              InpEnableLiqSweep       = false;               // Enable LIQ_SWEEP_REV regime
+input bool              InpEnableRangeRev       = false;               // Enable RANGE_REVERSION regime
+input bool              InpRequireH1EmaAlign    = false;               // Require H1 EMA50/200 + M5 EMA20 align
+input bool              InpEnablePullbackCap    = true;                // Anti-chase cap vs M5 EMA20
+input double            InpMaxEma20AtrDist      = 1.80;                // Max |Close - EMA20| in M5 ATR
 input bool              InpShowPanel            = true;                // Show compact status panel
 input bool              InpEnableJournal        = true;                // Write CSV decision journal
 input bool              InpEnableDebugLogs      = false;               // Verbose debug logging
@@ -133,6 +140,13 @@ void LoadConfig()
 
    g_cfg.swing_lookback        = MathMax(2, MathMin(5, InpSwingLookback));
    g_cfg.min_conviction        = MathMax(0.35, MathMin(0.95, InpMinConviction));
+   g_cfg.enable_trend          = InpEnableTrend;
+   g_cfg.enable_vol_break      = InpEnableVolBreak;
+   g_cfg.enable_liq_sweep      = InpEnableLiqSweep;
+   g_cfg.enable_range_rev      = InpEnableRangeRev;
+   g_cfg.require_h1_ema_align  = InpRequireH1EmaAlign;
+   g_cfg.enable_pullback_cap   = InpEnablePullbackCap;
+   g_cfg.max_ema20_atr_dist    = MathMax(0.50, InpMaxEma20AtrDist);
    g_cfg.show_panel            = InpShowPanel;
    g_cfg.enable_journal        = InpEnableJournal;
    g_cfg.enable_debug_logs     = InpEnableDebugLogs;

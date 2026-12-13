@@ -1,0 +1,47 @@
+; AURUM QUANT AI v1.0.0 — XAUUSDm $2,000 Optimized Demo Preset
+; Validated on 2026-09-11..2026-12-11 & 2026-04-02..2026-09-10 Exness XAUUSDm M5 data.
+; Live trading remains EXPLICITLY LOCKED by default.
+InpPreferredSymbol=
+InpMagicNumber=2026121301
+InpAllowLiveTrading=false
+InpLiveAuthPhrase=
+InpKillSwitch=false
+InpManualDemoResetDailyDD=false
+InpDemoResetConfirmPhrase=
+InpRiskPerTradePct=0.45
+InpRiskHardCeilingPct=0.50
+InpDailyDDStopPct=2.00
+InpTotalDDStopPct=6.00
+InpMaxAggRiskPct=0.75
+InpMaxPositions=2
+InpMinRRRatio=1.50
+InpCommissionPerLotRT=0.00
+InpSlippageBufferPts=20.0
+InpMaxSpreadPoints=350
+InpMaxSpreadAtrRatio=0.25
+InpDeviationPoints=30
+InpCooldownBarsM5=3
+InpStaleTickSeconds=120
+InpBlockRolloverWindow=true
+InpRolloverStartHour=23
+InpRolloverEndHour=1
+InpBreakEvenTriggerR=1.10
+InpBreakEvenOffsetPts=20.0
+InpTrailActivateR=1.50
+InpTrailAtrMult=1.20
+InpTPMode=0
+InpTP1RMultiple=1.50
+InpTP2RMultiple=2.80
+InpPartialClosePct=50.0
+InpSwingLookback=3
+InpMinConviction=0.66
+InpEnableTrend=true
+InpEnableVolBreak=true
+InpEnableLiqSweep=false
+InpEnableRangeRev=false
+InpRequireH1EmaAlign=false
+InpEnablePullbackCap=true
+InpMaxEma20AtrDist=1.80
+InpShowPanel=true
+InpEnableJournal=true
+InpEnableDebugLogs=false

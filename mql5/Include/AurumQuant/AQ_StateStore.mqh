@@ -123,7 +123,8 @@ public:
      {
       m_enable_journal = enable_journal;
       string sym_tok = SanitizeToken(symbol);
-      string base = StringFormat("AURUM_QUANT\\aq_%I64u_%s_%I64u", login, sym_tok, magic);
+      string scope = (MQLInfoInteger(MQL_TESTER) != 0) ? "aq_tester_" : "aq_";
+      string base = StringFormat("AURUM_QUANT\\%s%I64u_%s_%I64u", scope, login, sym_tok, magic);
       m_state_file   = base + "_state.ini";
       m_journal_file = base + "_journal.csv";
 

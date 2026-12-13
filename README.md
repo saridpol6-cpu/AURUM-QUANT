@@ -88,7 +88,7 @@ Protective SL/TP management of any already-open positions remains active even wh
 - `DEVELOPMENT_STATE.md` — Current build/test state & continuation guide
 - `docs/ARCHITECTURE.md` · `docs/STRATEGY.md` · `docs/RISK_MANAGEMENT.md` · `docs/TEST_PLAN.md`
 - `tests/TEST_REPORT.md` — Verified compile, static check, and risk math evidence
-- `presets/AURUM_QUANT_AI_Demo_Default.set` · `presets/AURUM_QUANT_AI_Demo_Conservative.set`
+- `presets/AURUM_QUANT_AI_Demo_Default.set` · `presets/AURUM_QUANT_AI_Demo_Conservative.set` · `presets/AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set`
 
 ---
 

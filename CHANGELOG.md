@@ -2,6 +2,17 @@
 
 All timestamps use `Asia/Bangkok (UTC+07:00)`.
 
+## 2026-12-13 13:27:11 +07:00 — [feat] Optimize XAUUSDm logic & $2,000 preset, isolate tester state, and record 3-month backtest
+- Files: `mql5/Include/AurumQuant/AQ_Types.mqh`, `mql5/Include/AurumQuant/AQ_StateStore.mqh`, `mql5/Include/AurumQuant/AQ_PositionManager.mqh`, `mql5/Include/AurumQuant/AQ_NexusEngine.mqh`, `mql5/Experts/AURUM_QUANT_AI.mq5`, `presets/AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set`, `presets/AURUM_QUANT_AI_Demo_Default.set`, `presets/AURUM_QUANT_AI_Demo_Conservative.set`, `tests/test_hardening_regression.ps1`, `tests/TEST_REPORT.md`, `docs/BACKTEST_REPORT_2000_3M.md`, `DEVELOPMENT_STATE.md`, `README.md`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
+- Changed:
+  - Isolated Strategy Tester `FILE_COMMON` files (`aq_tester_...`) from live/demo chart state files using `MQLInfoInteger(MQL_TESTER)` in `AQ_StateStore.mqh` and `AQ_PositionManager.mqh`.
+  - Added per-regime enable flags (`InpEnableTrend`, `InpEnableVolBreak`, `InpEnableLiqSweep`, `InpEnableRangeRev`), optional H1 EMA50/200 alignment filter (`InpRequireH1EmaAlign`), and anti-chase M5 EMA20 ATR distance cap (`InpEnablePullbackCap`, `InpMaxEma20AtrDist=1.80`) in `AQ_NexusEngine.mqh` and `AURUM_QUANT_AI.mq5`.
+  - Created `presets/AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set` tuned for `$2,000` capital (`0.45%` risk <= `0.50%` ceiling, `BE=1.10R`, `Trail=1.50R x 1.20 ATR`, `MinConv=0.66`, `TREND+VOL_BREAK`, `PullbackCap=true`) based on live MT5 `XAUUSDm` 50,000-bar data (`2026-04-02`..`2026-12-11`).
+  - Recorded 3-month (`2026-09-11`..`2026-12-11`) and 5-month holdout Python closed-bar backtest results (`docs/BACKTEST_REPORT_2000_3M.md`): 3M Net `+$122.02` (`+6.10%`), `PF=1.683`, Max DD `$48.68 (2.27%)`; 5M Holdout Net `+$120.02`, `PF=1.799`.
+- Reason: Improve XAUUSDm trading expectancy (`PF >= 1.50` gate on 3M `$2,000` test) and prevent Strategy Tester runs from locking live/Demo state files.
+- Validation: MetaEditor64 `5.0.0.6410` compiled `AURUM_QUANT_AI.mq5` (`0 errors, 0 warnings`, SHA256 `1D36DC744F8478AAC1810EDF5CC6AB47142B2FC40783490DC7226F3B8A93978A`) and `AURUM_QUANT_UnitTest.mq5` (`0 errors, 0 warnings`, SHA256 `3146463DF18F961BF7CE7E0DD571A350E1784CD31957D88C577AF47F9C4D1BC0`). PowerShell suites (`static_checks.ps1`, `test_risk_math.ps1`, `test_hardening_regression.ps1`, `test_dd_lock_regression.ps1`) verified after edits. MT5 Strategy Tester native tick execution: NOT RUN (deployed `.ex5` and `.set` to user MT5 terminal for visual/tick verification).
+- Commit: pushed to `origin/hardening/v1.0.0-audit`.
+
 ## 2026-12-13 12:45:16 +07:00 — [fix] Daily DD Lock validation, sticky-lock transparency, and release readiness audit
 - Files: `mql5/Include/AurumQuant/AQ_Types.mqh`, `mql5/Include/AurumQuant/AQ_StateStore.mqh`, `mql5/Include/AurumQuant/AQ_RiskGuardian.mqh`, `mql5/Include/AurumQuant/AQ_Telemetry.mqh`, `mql5/Experts/AURUM_QUANT_AI.mq5`, `tests/AURUM_QUANT_UnitTest.mq5`, `tests/test_dd_lock_regression.ps1`, `tests/TEST_REPORT.md`, `DEVELOPMENT_STATE.md`, `quality/RELEASE_GATES.md`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
 - Changed:

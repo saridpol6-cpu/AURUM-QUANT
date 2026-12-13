@@ -251,6 +251,13 @@ struct AQ_Config
    // Strategy / structure
    int               swing_lookback;       // Confirmed swing bars left/right
    double            min_conviction;       // Minimum weighted NEXUS score [0..1]
+   bool              enable_trend;
+   bool              enable_vol_break;
+   bool              enable_liq_sweep;
+   bool              enable_range_rev;
+   bool              require_h1_ema_align;
+   bool              enable_pullback_cap;
+   double            max_ema20_atr_dist;
    bool              show_panel;           // Compact chart panel
    bool              enable_journal;       // CSV decision/trade journal
    bool              enable_debug_logs;

@@ -100,6 +100,20 @@ public:
          return sig;
         }
 
+      // Regime enable filter
+      bool reg_enabled = false;
+      if(reg.regime == AQ_REGIME_TREND)                reg_enabled = cfg.enable_trend;
+      else if(reg.regime == AQ_REGIME_VOL_BREAKOUT)    reg_enabled = cfg.enable_vol_break;
+      else if(reg.regime == AQ_REGIME_LIQ_SWEEP_REV)   reg_enabled = cfg.enable_liq_sweep;
+      else if(reg.regime == AQ_REGIME_RANGE_REVERSION) reg_enabled = cfg.enable_range_rev;
+
+      if(!reg_enabled)
+        {
+         sig.reject_reason = AQ_REASON_REGIME_NO_TRADE;
+         sig.rationale     = "REGIME_DISABLED_" + AQ_RegimeToString(reg.regime);
+         return sig;
+        }
+
       double conflict_penalty = 0.0;
       double mtf_score    = MtfAlignmentScore(st, conflict_penalty);
       double struct_score = 0.55 * StructureEventScore(st.m5) + 0.45 * StructureEventScore(st.m15);
@@ -173,6 +187,32 @@ public:
          sig.reject_reason = AQ_REASON_LOW_CONVICTION;
          sig.rationale     = StringFormat("LOW_CONV %.2f < %.2f", abs_conv, cfg.min_conviction);
          return sig;
+        }
+
+      // Optional H1 EMA(50/200) & M5 EMA(20) alignment filter
+      if(cfg.require_h1_ema_align)
+        {
+         bool h1_ok = (dir == AQ_DIR_BUY)
+                      ? (f.ema50_h1 > f.ema200_h1 && f.close_m5 > f.ema20_m5)
+                      : (f.ema50_h1 < f.ema200_h1 && f.close_m5 < f.ema20_m5);
+         if(!h1_ok)
+           {
+            sig.reject_reason = AQ_REASON_MTF_CONFLICT;
+            sig.rationale     = "H1_EMA_ALIGN_MISMATCH";
+            return sig;
+           }
+        }
+
+      // Anti-chasing filter: skip entries overextended from M5 EMA20
+      if(cfg.enable_pullback_cap && cfg.max_ema20_atr_dist > 0.0 && f.atr_m5 > AQ_EPS)
+        {
+         double dist_atr = MathAbs(f.close_m5 - f.ema20_m5) / f.atr_m5;
+         if(dist_atr > cfg.max_ema20_atr_dist)
+           {
+            sig.reject_reason = AQ_REASON_VOLATILITY_ABNORMAL;
+            sig.rationale     = StringFormat("OVEREXTENDED_FROM_EMA20 %.2f > %.2f ATR", dist_atr, cfg.max_ema20_atr_dist);
+            return sig;
+           }
         }
 
       // Compute deterministic SL / Hybrid TP anchored to ATR(M5) and structure

@@ -94,6 +94,13 @@ $comm = 7.0 * 0.02           # $0.14
 $openRiskPct = ($slLoss + $comm) / $eq * 100.0
 Check ([Math]::Abs($openRiskPct - (4.14 / 3000.0 * 100.0)) -lt 1e-6) "Commission-adjusted open risk exact (0.138%)"
 
+# 6. Strategy Tester isolation & regime/pullback filters
+$stateSrc = Get-Content (Join-Path $RepoRoot "mql5\Include\AurumQuant\AQ_StateStore.mqh") -Raw
+$nexusSrc = Get-Content (Join-Path $RepoRoot "mql5\Include\AurumQuant\AQ_NexusEngine.mqh") -Raw
+Check ($stateSrc -match "MQL_TESTER" -and $stateSrc -match "aq_tester_") "AQ_StateStore isolates Strategy Tester state from live/demo chart state"
+Check ($pmSrc -match "MQL_TESTER" -and $pmSrc -match "aq_tester_") "AQ_PositionManager isolates Strategy Tester posmeta from live/demo chart state"
+Check ($nexusSrc -match "REGIME_DISABLED_" -and $nexusSrc -match "OVEREXTENDED_FROM_EMA20") "AQ_NexusEngine enforces regime toggles and anti-chase EMA20 ATR cap"
+
 Write-Host "`n=== HARDENING REGRESSION SUMMARY: PASS=$pass FAIL=$fail ==="
 if ($fail -gt 0) { exit 1 }
 exit 0

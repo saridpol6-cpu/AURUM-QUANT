@@ -130,7 +130,8 @@ public:
       ZeroMemory(m_tracks);
 
       string sym_tok = SanitizeToken(symbol);
-      m_meta_file = StringFormat("AURUM_QUANT\\aq_%I64u_%s_%I64u_posmeta.ini", m_login, sym_tok, m_magic);
+      string scope = (MQLInfoInteger(MQL_TESTER) != 0) ? "aq_tester_" : "aq_";
+      m_meta_file = StringFormat("AURUM_QUANT\\%s%I64u_%s_%I64u_posmeta.ini", scope, m_login, sym_tok, m_magic);
       return LoadTracks();
      }
 
@@ -144,7 +145,8 @@ public:
       ZeroMemory(m_tracks);
 
       string sym_tok = SanitizeToken(symbol);
-      m_meta_file = StringFormat("AURUM_QUANT\\aq_%I64u_%s_%I64u_posmeta.ini", m_login, sym_tok, m_magic);
+      string scope = (MQLInfoInteger(MQL_TESTER) != 0) ? "aq_tester_" : "aq_";
+      m_meta_file = StringFormat("AURUM_QUANT\\%s%I64u_%s_%I64u_posmeta.ini", scope, m_login, sym_tok, m_magic);
       return LoadTracks();
      }
 
