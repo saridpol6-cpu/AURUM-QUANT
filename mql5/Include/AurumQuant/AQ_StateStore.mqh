@@ -136,7 +136,18 @@ public:
       m_state.lock_reason    = "NONE";
 
       string load_reason = "";
-      bool loaded = Load(login, symbol, magic, load_reason);
+      bool is_tester = (MQLInfoInteger(MQL_TESTER) != 0);
+      bool loaded = false;
+      if(is_tester)
+        {
+         // Each Strategy Tester run starts fresh so prior runs (including future dates) never poison locks/anchors.
+         FileDelete(m_state_file, FILE_COMMON);
+         load_reason = "TESTER_FRESH_START";
+        }
+      else
+        {
+         loaded = Load(login, symbol, magic, load_reason);
+        }
       double eq = AccountInfoDouble(ACCOUNT_EQUITY);
       datetime now_srv = TimeCurrent();
       datetime today = ServerDayAnchor(now_srv);

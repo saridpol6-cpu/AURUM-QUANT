@@ -119,7 +119,7 @@ public:
 
       const int x = 14;
       const int y = 24;
-      const int w = 415;
+      const int w = 420;
       const int h = 232;
 
       CreateRect(AQ_PANEL_PREFIX + "BG", x, y, w, h, C'18,22,30', C'65,80,105');
@@ -140,9 +140,9 @@ public:
       if(total_locked)
          sticky_note = "TOTAL DD LOCKED - Manual review required.";
       else if(daily_locked && daily_dd_pct < daily_dd_limit)
-         sticky_note = "STICKY DAILY LOCK - Earlier event; resets next server day.";
+         sticky_note = "STICKY DAILY LOCK - Earlier event; resets next day.";
       else if(daily_locked)
-         sticky_note = "DAILY DD LOCKED - Loss limit hit; resets next server day.";
+         sticky_note = "DAILY DD LOCKED - Limit hit; resets next day.";
 
       CreateLabel(AQ_PANEL_PREFIX + "TITLE",  x + 10, y + 8,   AQ_PRODUCT_NAME + " v" + AQ_VERSION, clrGold, 9);
       CreateLabel(AQ_PANEL_PREFIX + "STATE",  x + 10, y + 28,  "State      : " + trading_state + " | Risk: " + risk_status, state_clr, 8);

@@ -2,6 +2,16 @@
 
 All timestamps use `Asia/Bangkok (UTC+07:00)`.
 
+## 2026-12-13 14:16:01 +07:00 — [fix] Start Strategy Tester with fresh state and fix dashboard sticky-note clipping
+- Files: `mql5/Include/AurumQuant/AQ_StateStore.mqh`, `mql5/Include/AurumQuant/AQ_PositionManager.mqh`, `mql5/Include/AurumQuant/AQ_Telemetry.mqh`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
+- Changed:
+  - Fixed root cause of 0-trade Strategy Tester runs: when `MQLInfoInteger(MQL_TESTER) != 0`, `CAQStateStore::InitializeForKey()` and `CAQPositionManager::Initialize*()` now clear prior `aq_tester_*` files and start fresh instead of loading a stale sticky `daily_dd_locked` flag from a previous tester run with a later simulated date (e.g. `2026.12.12` blocking `2026.09.11`). Live/Demo chart persistence and sticky DD lock behavior are completely unchanged.
+  - Slightly widened dashboard (`w=420`) and shortened sticky-lock note text so it no longer clips on chart.
+  - Removed stale `aq_tester_*` files from local MT5 `Common\Files\AURUM_QUANT` and deployed fresh compiled `.ex5` to local MT5 Data Folder.
+- Reason: User screenshot showed Strategy Tester locked at `Server Time: 2026.09.11 01:11` due to persisted `Next Reset: 2026.12.12 00:00` (`Lock Time: 2026.11.11 20:25`).
+- Validation: MetaEditor64 `5.0.0.6410` compiled `AURUM_QUANT_AI.mq5` (`0 errors, 0 warnings`, SHA256 `720F73C8671D84A81EB4476273F1C19D8951A5E668D5ED889D92791746A26DFF`) and `AURUM_QUANT_UnitTest.mq5` (`0 errors, 0 warnings`, SHA256 `B6861A77C610C400A17EE1A10B37BDB9B8905E894C1558ED56DFF304C77698E0`). `static_checks.ps1`: PASS=12/12. `test_risk_math.ps1`: PASS=9/9. `test_hardening_regression.ps1`: PASS=19/19. `test_dd_lock_regression.ps1`: PASS=18/18.
+- Commit: pushed to `origin/hardening/v1.0.0-audit`.
+
 ## 2026-12-13 13:27:11 +07:00 — [feat] Optimize XAUUSDm logic & $2,000 preset, isolate tester state, and record 3-month backtest
 - Files: `mql5/Include/AurumQuant/AQ_Types.mqh`, `mql5/Include/AurumQuant/AQ_StateStore.mqh`, `mql5/Include/AurumQuant/AQ_PositionManager.mqh`, `mql5/Include/AurumQuant/AQ_NexusEngine.mqh`, `mql5/Experts/AURUM_QUANT_AI.mq5`, `presets/AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set`, `presets/AURUM_QUANT_AI_Demo_Default.set`, `presets/AURUM_QUANT_AI_Demo_Conservative.set`, `tests/test_hardening_regression.ps1`, `tests/TEST_REPORT.md`, `docs/BACKTEST_REPORT_2000_3M.md`, `DEVELOPMENT_STATE.md`, `README.md`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
 - Changed:

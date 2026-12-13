@@ -132,6 +132,11 @@ public:
       string sym_tok = SanitizeToken(symbol);
       string scope = (MQLInfoInteger(MQL_TESTER) != 0) ? "aq_tester_" : "aq_";
       m_meta_file = StringFormat("AURUM_QUANT\\%s%I64u_%s_%I64u_posmeta.ini", scope, m_login, sym_tok, m_magic);
+      if(MQLInfoInteger(MQL_TESTER) != 0)
+        {
+         FileDelete(m_meta_file, FILE_COMMON);
+         return true;
+        }
       return LoadTracks();
      }
 
@@ -147,6 +152,11 @@ public:
       string sym_tok = SanitizeToken(symbol);
       string scope = (MQLInfoInteger(MQL_TESTER) != 0) ? "aq_tester_" : "aq_";
       m_meta_file = StringFormat("AURUM_QUANT\\%s%I64u_%s_%I64u_posmeta.ini", scope, m_login, sym_tok, m_magic);
+      if(MQLInfoInteger(MQL_TESTER) != 0)
+        {
+         FileDelete(m_meta_file, FILE_COMMON);
+         return true;
+        }
       return LoadTracks();
      }
 
