@@ -2,6 +2,13 @@
 
 All timestamps use `Asia/Bangkok (UTC+07:00)`.
 
+## 2026-12-13 15:24:06 +07:00 — [feat] Add AURUM_QUANT_AI_XAUUSDm_2000_DD10.set preset (Total DD limit 10%, Daily 3.5%)
+- Files: `presets/AURUM_QUANT_AI_XAUUSDm_2000_DD10.set`, `CHANGELOG.md`
+- Changed: Added new preset allowing up to `10.00%` Total DD stop and `3.50%` Daily DD stop while keeping the verified `0.45%` risk / `1` position / `mc=0.70` / `SL=1.80 ATR` / `BE=1.50R` / `Trail=2.00R x 1.60 ATR` settings (testing `0.50%` risk dropped 3M PF from `1.633` to `1.237`). Deployed to local MT5 Presets & Tester folders.
+- Reason: User requested a new `.set` file accepting up to `10%` max drawdown.
+- Validation: Verified via `research/parity_backtest_xauusd.py` (`260 pts` spread): 3M `PF=1.633`, Net `+$100.84`, Max DD `1.73%`; 5M Holdout `PF=2.181`, Net `+$81.27`, Max DD `1.22%`.
+- Commit: pushed to `origin/hardening/v1.0.0-audit`.
+
 ## 2026-12-13 14:30:16 +07:00 — [fix] Align MQL5 EA, preset, optimizer, and backtester 1-to-1 after MT5 report audit
 - Files: `research/parity_backtest_xauusd.py`, `mql5/Include/AurumQuant/AQ_Types.mqh`, `mql5/Include/AurumQuant/AQ_NexusEngine.mqh`, `mql5/Experts/AURUM_QUANT_AI.mq5`, `presets/AURUM_QUANT_AI_XAUUSDm_2000_Optimized.set`, `presets/AURUM_QUANT_AI_Demo_Default.set`, `presets/AURUM_QUANT_AI_Demo_Conservative.set`, `docs/BACKTEST_REPORT_2000_3M.md`, `DEVELOPMENT_STATE.md`, `build/AURUM_QUANT_AI.ex5`, `build/AURUM_QUANT_UnitTest.ex5`, `mql5/Experts/AURUM_QUANT_AI.ex5`, `tests/AURUM_QUANT_UnitTest.ex5`
 - Changed:
