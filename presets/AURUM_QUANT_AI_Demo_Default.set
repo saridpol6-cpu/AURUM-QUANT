@@ -1,0 +1,37 @@
+; AURUM QUANT AI v1.0.0 — Demo Default Preset
+; Live trading is EXPLICITLY LOCKED by default.
+InpPreferredSymbol=
+InpMagicNumber=2026121301
+InpAllowLiveTrading=false
+InpLiveAuthPhrase=
+InpKillSwitch=false
+InpRiskPerTradePct=0.25
+InpRiskHardCeilingPct=0.50
+InpDailyDDStopPct=2.00
+InpTotalDDStopPct=6.00
+InpMaxAggRiskPct=0.75
+InpMaxPositions=2
+InpMinRRRatio=1.50
+InpCommissionPerLotRT=7.00
+InpSlippageBufferPts=20.0
+InpMaxSpreadPoints=500
+InpMaxSpreadAtrRatio=0.25
+InpDeviationPoints=30
+InpCooldownBarsM5=3
+InpStaleTickSeconds=120
+InpBlockRolloverWindow=true
+InpRolloverStartHour=23
+InpRolloverEndHour=1
+InpBreakEvenTriggerR=0.80
+InpBreakEvenOffsetPts=20.0
+InpTrailActivateR=1.20
+InpTrailAtrMult=1.00
+InpTPMode=0
+InpTP1RMultiple=1.50
+InpTP2RMultiple=2.80
+InpPartialClosePct=50.0
+InpSwingLookback=3
+InpMinConviction=0.55
+InpShowPanel=true
+InpEnableJournal=true
+InpEnableDebugLogs=false
